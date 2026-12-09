@@ -1,4 +1,4 @@
-FROM denoland/deno:alpine@sha256:437386888b8b5168e5b51a118e06d663c64a274ce1928ebce8c8079cd8a3b303
+FROM denoland/deno:alpine@sha256:745ae2e79e43783b1847e2ab2af42d1ce86ae16ac8c48957ced7c227483b4ff4
 
 LABEL authors="Jared Davis <jared.davis@pelo.tech>"
 
