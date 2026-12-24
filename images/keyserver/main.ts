@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { generateKeyPair, JSONWebKeySet, JWK, calculateJwkThumbprintUri } from 'jose';
+import { generateKeyPair, importJWK, JSONWebKeySet, JWK, calculateJwkThumbprintUri } from 'jose';
 import { GenerateKeyPairResult } from 'jose/key/generate/keypair';
 import { exportJWK } from "jose/key/export";
 import { SignJWT } from "jose/jwt/sign";
@@ -8,7 +8,8 @@ import { cors } from 'hono/cors';
 const path = Deno.env.get('PGRST_JWT_SECRET')?.replace('@', '') ?? '/tmp/jwks.json';
 const claims = JSON.parse(Deno.env.get('PGRST_JWT_CLAIMS') ?? '{}');
 const origin = Deno.env.get('PGRST_CLIENT_ORIGIN')?.split(',') ?? [];
-const trusted = Deno.env.get('PGRST_JWK_TRUST')?.split(',') ?? [];
+const trusted = Deno.env.get('PGRST_JWK_TRUST')?.split(',').filter(Boolean) ?? [];
+const keyfile = `${path}.key`;
 const cert = Deno.env.get('PGRST_JWK_CERT') ?? 'cert.pem';
 const alg = Deno.env.get('PGRST_JWT_ALG') ?? 'RS256';
 const iss = Deno.env.get('PGRST_JWT_ISS') ?? 'http://localhost:8000'
@@ -21,7 +22,7 @@ const jwks_uri = Deno.env.get('PGRST_JWKS_URI') ?? 'http://localhost:8000/jwks'
 
 let keypair: GenerateKeyPairResult;
 const initialize = async () => {
-    keypair = await generateKeyPair(alg, { extractable: true });
+    keypair = await loadKeypair();
     const keysets = await jwk(keypair.publicKey, ...await upstream());
 
     keysets.keys[0].kid = await calculateJwkThumbprintUri(keysets.keys[0])
@@ -29,6 +30,29 @@ const initialize = async () => {
     await write(keysets);
     localStorage.setItem('jwk:kid', keysets.keys[0].kid);
     localStorage.setItem('jwk:set', JSON.stringify(keysets))
+}
+
+// PostgREST reads the public key once, at startup. Reuse the key after a container
+// restart, or PostgREST rejects every new token until the whole pod restarts.
+const loadKeypair = async (): Promise<GenerateKeyPairResult> => {
+    const stored = await Deno.readTextFile(keyfile).catch((error) => {
+        if (error instanceof Deno.errors.NotFound) return undefined;
+        throw error;
+    });
+
+    if (stored) {
+        const { publicKey, privateKey } = JSON.parse(stored);
+        return {
+            publicKey: await importJWK(publicKey, alg, { extractable: true }) as CryptoKey,
+            privateKey: await importJWK(privateKey, alg) as CryptoKey,
+        };
+    }
+
+    const { publicKey, privateKey } = await generateKeyPair(alg, { extractable: true });
+    const data = { publicKey: await exportJWK(publicKey), privateKey: await exportJWK(privateKey) };
+    await Deno.writeTextFile(keyfile, JSON.stringify(data), { mode: 0o600 });
+
+    return { publicKey, privateKey };
 }
 
 const upstream = async (): Promise<Array<JWK>> => {
@@ -43,12 +67,16 @@ const upstream = async (): Promise<Array<JWK>> => {
     const keyset = new Array<JWK>();
 
     for await (const address of trusted) {
-        try {
-            const response = await fetch(address, { client })
-            const data = await response.json() as JSONWebKeySet;
-            keyset.push(...data.keys)
-        } catch (error) {
-            console.warn(error)
+        for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+                const response = await fetch(address, { client, signal: AbortSignal.timeout(5000) })
+                const data = await response.json() as JSONWebKeySet;
+                keyset.push(...data.keys)
+                break
+            } catch (error) {
+                console.warn(`attempt ${attempt} of 3 to fetch ${address} failed`, error)
+                await new Promise((resolve) => setTimeout(resolve, 2000))
+            }
         }
     }
 
@@ -109,6 +137,7 @@ app.get('/peek', async (context) => {
   return context.json({ access_token: await jwt(keypair.privateKey, kid) })
 });
 
-initialize().finally(() => console.log(`initialized application with kid ${localStorage.getItem('kid')}`));
+await initialize();
+console.log(`initialized application with kid ${localStorage.getItem('jwk:kid')}`);
 
 Deno.serve(app.fetch);

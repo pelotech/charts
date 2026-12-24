@@ -42,3 +42,6 @@ Session.vim
 # nix
 result
 result-*
+
+# keyserver local dev keys
+images/keyserver/test.jwks.json*
