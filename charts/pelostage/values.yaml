@@ -7,7 +7,7 @@ image:
   # -- Pelostage image repository.
   repository: ghcr.io/pelotech/pelostage
   # -- Image tag. Defaults to the chart appVersion.
-  tag: ""
+  tag: "@sha256:5143d41fa2a2c6eda6351b6fab4785786e18c563f44e7e1d0a1fbc6ccd32bd3b"
   # -- Image pull policy.
   pullPolicy: IfNotPresent
 
@@ -26,7 +26,7 @@ utilityImage:
   # -- Utility image repository.
   repository: busybox
   # -- Utility image tag.
-  tag: "1.37.0"
+  tag: "1.37.0@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"
 
 # -- Number of replicas. Keep 1 with SQLite; use Postgres for more.
 replicaCount: 1
