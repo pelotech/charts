@@ -1,5 +1,5 @@
 {{- $realmName := tpl .Values.realm.name $ }}
-{{- $realmResourceName := printf "%s-%s--realm" $realmName .Release.Namespace }}
+{{- $realmResourceName := printf "%s--realm" $realmName }}
 
 {{- range $role := .Values.roles }}
 {{- $roleName := tpl $role.forProvider.name $ | required "$role.*.forProvider.name is required" }}
@@ -9,13 +9,13 @@
 apiVersion: role.keycloak.m.crossplane.io/v1alpha1
 kind: Role
 metadata:
-  name: "{{ $realmName }}--{{ $role.name }}--{{ .Release.Namespace }}"
-  namespace: "{{ .Release.Namespace }}"
+  name: "{{ $realmName }}--{{ $role.name }}--{{ $.Release.Namespace }}"
+  namespace: "{{ $.Release.Namespace }}"
 spec:
-  providerConfigRef: {{- pick (required ".Values.providerConfig is required" .Values.providerConfig) "name" "kind" | toYaml | nindent 4}}
+  providerConfigRef: {{- pick (required ".Values.providerConfig is required" $.Values.providerConfig) "name" "kind" | toYaml | nindent 4}}
   forProvider:
     realmIdRef:
       name: "{{ $realmResourceName }}"
-      namespace: "{{ .Release.Namespace }}"
+      namespace: "{{ $.Release.Namespace }}"
     {{- tpl ($role.forProvider | toYaml) $ | nindent 4 }}
 {{- end }}
