@@ -22,13 +22,13 @@ apiVersion: ldap.keycloak.m.crossplane.io/v1alpha1
 kind: UserAttributeMapper
 metadata:
   name: "{{ $realmName}}--{{ $userFederationName }}-{{ $mapper.name }}"
-  namespace: "{{ .Release.Namespace }}"
+  namespace: "{{ $.Release.Namespace }}"
 spec:
-  providerConfigRef: {{- pick (required ".Values.providerConfig is required" .Values.providerConfig) "name" "kind" | toYaml | nindent 4}}
+  providerConfigRef: {{- pick (required ".Values.providerConfig is required" $.Values.providerConfig) "name" "kind" | toYaml | nindent 4}}
   forProvider:
     realmIdRef:
       name: "{{ $realmResourceName }}"
-      namespace: "{{ .Release.Namespace }}"
+      namespace: "{{ $.Release.Namespace }}"
     ldapUserFederationIdRef:
       name: "{{ $userFederationResourceName }}"
     {{- tpl ($mapper.forProvider | toYaml) $ | nindent 4 }}
@@ -39,13 +39,13 @@ apiVersion: ldap.keycloak.m.crossplane.io/v1alpha1
 kind: HardcodedAttributeMapper
 metadata:
   name: "{{ $realmName}}--{{ $userFederationName }}-{{ $mapper.name }}"
-  namespace: "{{ .Release.Namespace }}"
+  namespace: "{{ $.Release.Namespace }}"
 spec:
-  providerConfigRef: {{- pick (required ".Values.providerConfig is required" .Values.providerConfig) "name" "kind" | toYaml | nindent 4}}
+  providerConfigRef: {{- pick (required ".Values.providerConfig is required" $.Values.providerConfig) "name" "kind" | toYaml | nindent 4}}
   forProvider:
     realmIdRef:
       name: "{{ $realmResourceName }}"
-      namespace: "{{ .Release.Namespace }}"
+      namespace: "{{ $.Release.Namespace }}"
     ldapUserFederationIdRef:
       name: "{{ $userFederationResourceName }}"
     {{- tpl ($mapper.forProvider | toYaml) $ | nindent 4 }}

@@ -1,0 +1,45 @@
+# Used only by the helmlint pre-commit hook: fills the lists that are empty by
+# default, so the templates inside their loops are rendered in CI.
+clients:
+  oidc:
+    - name: web
+      forProvider:
+        clientId: web
+        description: Web client
+      scope:
+        name: web-scope
+        forProvider:
+          name: web-scope
+        mappers:
+          - name: email
+            forProvider:
+              name: email
+      defaultScope:
+        forProvider:
+          defaultScopes: [web-scope]
+
+roles:
+  - name: editor
+    forProvider:
+      name: editor
+      description: Editor role
+
+userFederation:
+  ldap:
+    enabled: true
+    mappers:
+      userAttributeMappers:
+        - name: email
+          forProvider:
+            name: email
+      hardcodedAttributeMappers:
+        - name: source
+          forProvider:
+            name: source
+
+users:
+  - forProvider:
+      username: jane.doe
+      email: jane.doe@example.com
+    roles:
+      names: [test-realm--editor--default]
