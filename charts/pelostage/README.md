@@ -32,7 +32,7 @@ Pelostage, a Backstage developer portal, for pelotech and client deployments
 | fullnameOverride | string | `""` | Override the full resource name. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.repository | string | `"ghcr.io/pelotech/pelostage"` | Pelostage image repository. |
-| image.tag | string | `""` | Image tag. Defaults to the chart appVersion. |
+| image.tag | string | `"@sha256:5143d41fa2a2c6eda6351b6fab4785786e18c563f44e7e1d0a1fbc6ccd32bd3b"` | Image tag. Defaults to the chart appVersion. |
 | imagePullSecrets | list | `[]` | Image pull secrets for private registries. |
 | ingress.annotations | object | `{}` | Ingress annotations (e.g. a cert-manager cluster issuer). |
 | ingress.className | string | `"nginx"` | Ingress class. |
@@ -72,5 +72,5 @@ Pelostage, a Backstage developer portal, for pelotech and client deployments
 | startupProbe | object | `{"failureThreshold":30,"httpGet":{"path":"/.backstage/health/v1/liveness","port":"http"},"periodSeconds":10}` | Startup probe; allows up to 5 minutes for plugins to initialize. |
 | tolerations | list | `[]` | Tolerations. |
 | utilityImage.repository | string | `"busybox"` | Utility image repository. |
-| utilityImage.tag | string | `"1.37.0"` | Utility image tag. |
+| utilityImage.tag | string | `"1.37.0@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"` | Utility image tag. |
 
