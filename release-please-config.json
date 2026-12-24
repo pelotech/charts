@@ -12,22 +12,10 @@
     "charts/crossplane-keycloak-realm": {
       "extra-files": ["README.md"]
     },
-    "charts/cube-stack": {
-      "extra-files": ["README.md"]
-    },
-    "charts/cubejs": {
-      "extra-files": ["README.md"]
-    },
-    "charts/cubestore": {
-      "extra-files": ["README.md"]
-    },
     "charts/lrsql": {
       "extra-files": ["README.md"]
     },
     "charts/mutating-webhook": {
-      "extra-files": ["README.md"]
-    },
-    "charts/nodejs": {
       "extra-files": ["README.md"]
     },
     "charts/openldap": {
@@ -39,23 +27,8 @@
     "charts/pelostage": {
       "extra-files": ["README.md"]
     },
-    "charts/postgrest": {
-      "extra-files": ["README.md"]
-    },
     "charts/umami": {
       "extra-files": ["README.md"]
-    },
-    "images/goose": {
-      "release-type": "simple",
-      "package-name": "goose",
-      "component": "goose",
-      "initial-version": "0.1.0"
-    },
-    "images/keyserver": {
-      "release-type": "simple",
-      "package-name": "keyserver",
-      "component": "keyserver",
-      "initial-version": "0.1.0"
     }
   },
   "changelog-sections": [
