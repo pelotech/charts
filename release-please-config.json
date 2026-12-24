@@ -15,13 +15,7 @@
     "charts/lrsql": {
       "extra-files": ["README.md"]
     },
-    "charts/mutating-webhook": {
-      "extra-files": ["README.md"]
-    },
     "charts/openldap": {
-      "extra-files": ["README.md"]
-    },
-    "charts/pachyderm": {
       "extra-files": ["README.md"]
     },
     "charts/pelostage": {
