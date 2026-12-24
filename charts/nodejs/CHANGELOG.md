@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/pelotech/charts/compare/nodejs/0.3.2...nodejs/0.3.3) (2026-12-24)
+
+
+### Chores
+
+* **deps:** update node.js to 92161bd ([#154](https://github.com/pelotech/charts/issues/154)) ([a81804b](https://github.com/pelotech/charts/commit/a81804b5b7b6a59bf4109e3a25b101f0aa7ddec7))
+
 ## [0.3.2](https://github.com/pelotech/charts/compare/nodejs/0.3.1...nodejs/0.3.2) (2026-07-07)
 
 

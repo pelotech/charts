@@ -6,7 +6,7 @@
   "charts/cubestore": "0.3.1",
   "charts/lrsql": "0.3.4",
   "charts/mutating-webhook": "0.2.1",
-  "charts/nodejs": "0.3.2",
+  "charts/nodejs": "0.3.3",
   "charts/pachyderm": "0.3.0",
   "charts/pelostage": "0.2.0",
   "charts/postgrest": "0.7.0",
