@@ -7,7 +7,7 @@ image:
   # -- Pelostage image repository.
   repository: ghcr.io/pelotech/pelostage
   # -- Image tag. Defaults to the chart appVersion.
-  tag: "@sha256:5143d41fa2a2c6eda6351b6fab4785786e18c563f44e7e1d0a1fbc6ccd32bd3b"
+  tag: ""
   # -- Image pull policy.
   pullPolicy: IfNotPresent
 
