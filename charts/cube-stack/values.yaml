@@ -14,5 +14,8 @@ global:
 # cubestore:
 #   # ...
 
-# redis:
-#   # ...
+# Bitnami removed its versioned images from docker.io/bitnami; the same tags are
+# frozen (no security updates) in bitnamilegacy. Cube 0.31 needs Redis for its queue.
+redis:
+  image:
+    repository: bitnamilegacy/redis
