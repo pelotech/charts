@@ -41,6 +41,8 @@
         'ghcr.io/pelotech/pelostage',
       ],
       semanticCommitType: 'fix',
+      // image.tag is empty so the chart uses appVersion; a pinned digest there renders an invalid ":@sha256:..."
+      pinDigests: false,
     },
     {
       matchManagers: [

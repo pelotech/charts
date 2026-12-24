@@ -32,7 +32,7 @@ Pelostage, a Backstage developer portal, for pelotech and client deployments
 | fullnameOverride | string | `""` | Override the full resource name. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | image.repository | string | `"ghcr.io/pelotech/pelostage"` | Pelostage image repository. |
-| image.tag | string | `"@sha256:5143d41fa2a2c6eda6351b6fab4785786e18c563f44e7e1d0a1fbc6ccd32bd3b"` | Image tag. Defaults to the chart appVersion. |
+| image.tag | string | `""` | Image tag. Defaults to the chart appVersion. |
 | imagePullSecrets | list | `[]` | Image pull secrets for private registries. |
 | ingress.annotations | object | `{}` | Ingress annotations (e.g. a cert-manager cluster issuer). |
 | ingress.className | string | `"nginx"` | Ingress class. |
