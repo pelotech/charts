@@ -209,7 +209,7 @@ sso:
     repository: vanutp/umami-sso
     ## @param sso.image.tag Umami SSO image tag. WARNING: production users should set a fixed tag or digest before enabling SSO for rollback reproducibility.
     # -- Umami SSO image tag. WARNING: production users should set a fixed tag or digest before enabling SSO for rollback/reproducibility.
-    tag: latest@sha256:a0a4f88aa94cb209c41feddc7a8de3f5b83c8913f767a6814f4beec845ae57d0
+    tag: latest@sha256:4ff13a18f195a218c022d07757be0ff00a139db96a43cc300255d31100aee9f1
     ## @param sso.image.digest Umami SSO image digest. If set, this overrides the image tag
     ##
     digest: ""

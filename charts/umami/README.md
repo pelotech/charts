@@ -79,7 +79,7 @@ A Helm chart for deploying Umami analytics to Kubernetes
 | sso.image.pullPolicy | string | `"IfNotPresent"` |  |
 | sso.image.registry | string | `"codeberg.org"` |  |
 | sso.image.repository | string | `"vanutp/umami-sso"` |  |
-| sso.image.tag | string | `"latest@sha256:a0a4f88aa94cb209c41feddc7a8de3f5b83c8913f767a6814f4beec845ae57d0"` | Umami SSO image tag. WARNING: production users should set a fixed tag or digest before enabling SSO for rollback/reproducibility. |
+| sso.image.tag | string | `"latest@sha256:4ff13a18f195a218c022d07757be0ff00a139db96a43cc300255d31100aee9f1"` | Umami SSO image tag. WARNING: production users should set a fixed tag or digest before enabling SSO for rollback/reproducibility. |
 | sso.ingress.pathType | string | `"Prefix"` |  |
 | sso.livenessProbe.tcpSocket.port | string | `"sso-http"` |  |
 | sso.readinessProbe.tcpSocket.port | string | `"sso-http"` |  |
