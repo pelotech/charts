@@ -1,6 +1,0 @@
-dependencies:
-- name: cluster
-  repository: https://cloudnative-pg.io/charts
-  version: 0.9.0
-digest: sha256:cdaee817ceaa3774db68794cc963f1a6cbc469da3b57e3960d58c5263aaf62e4
-generated: "2026-10-26T18:47:21.478141221Z"
