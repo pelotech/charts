@@ -20,7 +20,7 @@ spec:
       imagePullSecrets: {{ default ("[]" | toJson) (.Values.imagePullSecrets | toJson) }}
       initContainers:
         - name: keyserver
-          image: {{ .Values.keyserver.image }}:{{ .Values.keyserver.tag }}
+          image: {{ .Values.keyserver.image }}{{ with .Values.keyserver.tag }}:{{ . }}{{ end }}
           imagePullPolicy: IfNotPresent
           restartPolicy: Always
           ports:
@@ -66,7 +66,7 @@ spec:
                   key: connection
         {{- if .Values.database.migrations.enabled }}
         - name: goose
-          image: {{ .Values.database.migrations.image }}:{{ .Values.database.migrations.tag }}
+          image: {{ .Values.database.migrations.image }}{{ with .Values.database.migrations.tag }}:{{ . }}{{ end }}
           imagePullPolicy: IfNotPresent
           command:
           {{- toYaml .Values.database.migrations.command | nindent 12 }}

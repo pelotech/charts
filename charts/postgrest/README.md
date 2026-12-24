@@ -63,10 +63,10 @@ Helm chart for a PostgREST data api.
 | database.migrations.database | string | `"postgrest"` |  |
 | database.migrations.enabled | bool | `false` |  |
 | database.migrations.hostname | string | `"postgrest-cluster-rw"` |  |
-| database.migrations.image | string | `"ghcr.io/pelotech/images/goose@sha256:afee303f0172bf7ed4db97180ce1561d0f1db09222f8e87d3313b2cd1fb184c9"` |  |
+| database.migrations.image | string | `"ghcr.io/pelotech/images/goose:latest@sha256:afee303f0172bf7ed4db97180ce1561d0f1db09222f8e87d3313b2cd1fb184c9"` |  |
 | database.migrations.loadFromConfigMap | bool | `false` |  |
 | database.migrations.password | string | `"goose"` |  |
-| database.migrations.tag | string | `"latest"` |  |
+| database.migrations.tag | string | `""` |  |
 | database.migrations.username | string | `"goose"` |  |
 | imagePullSecrets | string | `nil` |  |
 | ingress.enabled | bool | `false` |  |
@@ -84,7 +84,7 @@ Helm chart for a PostgREST data api.
 | ingress.tls[0].hosts[1] | string | `"data.app.localhost"` |  |
 | ingress.tls[0].secretName | string | `"app.localhost-tls"` |  |
 | keyserver.api.key | string | `"a-string-secret-at-least-256-bits-long"` |  |
-| keyserver.image | string | `"ghcr.io/pelotech/images/keyserver@sha256:1556674693a6b27161fa914201ef251534fca5dd56ccbc343c4d11fda76badf8"` |  |
+| keyserver.image | string | `"ghcr.io/pelotech/images/keyserver:latest@sha256:1556674693a6b27161fa914201ef251534fca5dd56ccbc343c4d11fda76badf8"` |  |
 | keyserver.jwt.alg | string | `"RS256"` |  |
 | keyserver.jwt.aud | string | `"postgrest"` |  |
 | keyserver.jwt.claims.postgrest | string | `"peek"` |  |
@@ -94,5 +94,5 @@ Helm chart for a PostgREST data api.
 | keyserver.jwt.origin | string | `"https://jwt.io,https://app.localhost"` |  |
 | keyserver.jwt.sub | string | `""` |  |
 | keyserver.jwt.trust | string | `"https://sso.localhost/auth/realms/example/protocol/openid-connect/certs"` |  |
-| keyserver.tag | string | `"latest"` |  |
+| keyserver.tag | string | `""` |  |
 

@@ -20,8 +20,8 @@ database:
     password: goose      # superuser password for PSQL connection
     database: postgrest  # superuser database for PSQL connection
     hostname: postgrest-cluster-rw  # superuser hostname for PSQL connection
-    image: ghcr.io/pelotech/images/goose@sha256:afee303f0172bf7ed4db97180ce1561d0f1db09222f8e87d3313b2cd1fb184c9
-    tag: latest
+    image: ghcr.io/pelotech/images/goose:latest@sha256:afee303f0172bf7ed4db97180ce1561d0f1db09222f8e87d3313b2cd1fb184c9
+    tag: ""  # optional; appended to image, so only set it with an image that has no tag
     enabled: false
     loadFromConfigMap: false
     command:
@@ -85,8 +85,8 @@ cluster:
           ensure: present
 
 keyserver:
-  image: ghcr.io/pelotech/images/keyserver@sha256:1556674693a6b27161fa914201ef251534fca5dd56ccbc343c4d11fda76badf8
-  tag: latest
+  image: ghcr.io/pelotech/images/keyserver:latest@sha256:1556674693a6b27161fa914201ef251534fca5dd56ccbc343c4d11fda76badf8
+  tag: ""  # optional; appended to image, so only set it with an image that has no tag
   api:
     key: a-string-secret-at-least-256-bits-long
   jwt:
