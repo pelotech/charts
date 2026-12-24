@@ -21,4 +21,5 @@ Cube Stack is an Umbrella Chart that contains everything needed to run Cube in p
 | global.cubejs.enabled | bool | `true` |  |
 | global.cubestore.enabled | bool | `true` |  |
 | global.redis.enabled | bool | `true` |  |
+| redis.image.repository | string | `"bitnamilegacy/redis"` |  |
 
