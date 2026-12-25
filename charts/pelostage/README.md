@@ -72,5 +72,5 @@ Pelostage, a Backstage developer portal, for pelotech and client deployments
 | startupProbe | object | `{"failureThreshold":30,"httpGet":{"path":"/.backstage/health/v1/liveness","port":"http"},"periodSeconds":10}` | Startup probe; allows up to 5 minutes for plugins to initialize. |
 | tolerations | list | `[]` | Tolerations. |
 | utilityImage.repository | string | `"busybox"` | Utility image repository. |
-| utilityImage.tag | string | `"1.37.0@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"` | Utility image tag. |
+| utilityImage.tag | string | `"1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"` | Utility image tag. |
 
