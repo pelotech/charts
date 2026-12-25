@@ -4,7 +4,7 @@ providers:
   keycloak:
     package:
       name: xpkg.upbound.io/crossplane-contrib/provider-keycloak
-      tag: v3.3.0
+      tag: v3.3.3
     runtimeConfigRef:
       name: enable-management-policies
 
