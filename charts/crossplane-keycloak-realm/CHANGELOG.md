@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/pelotech/charts/compare/crossplane-keycloak-realm/0.3.2...crossplane-keycloak-realm/0.3.3) (2026-12-25)
+
+
+### Bug Fixes
+
+* **crossplane-keycloak-realm:** render clients, roles and LDAP mappers ([#204](https://github.com/pelotech/charts/issues/204)) ([417ab29](https://github.com/pelotech/charts/commit/417ab292c803fd34a4bb2b02536a59720b490616))
+
 ## [0.3.2](https://github.com/pelotech/charts/compare/crossplane-keycloak-realm/0.3.1...crossplane-keycloak-realm/0.3.2) (2026-10-29)
 
 
