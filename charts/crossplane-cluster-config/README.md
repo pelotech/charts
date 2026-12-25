@@ -19,7 +19,7 @@ A Helm chart for Kubernetes
 | functions.keycloak-builtin-objects.package.name | string | `"registry.gitlab.com/corewire/images/crossplane/function-keycloak-builtin-objects"` |  |
 | functions.keycloak-builtin-objects.package.tag | string | `"v3.1.2"` |  |
 | functions.patch-and-transform.package.name | string | `"xpkg.upbound.io/crossplane-contrib/function-patch-and-transform"` |  |
-| functions.patch-and-transform.package.tag | string | `"v0.11.3"` |  |
+| functions.patch-and-transform.package.tag | string | `"v0.11.4"` |  |
 | hostNetworkEnabled | bool | `false` |  |
 | providers.keycloak.package.name | string | `"xpkg.upbound.io/crossplane-contrib/provider-keycloak"` |  |
 | providers.keycloak.package.tag | string | `"v3.3.0"` |  |
