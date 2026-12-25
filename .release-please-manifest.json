@@ -3,6 +3,6 @@
   "charts/crossplane-keycloak-realm": "0.3.2",
   "charts/lrsql": "0.3.4",
   "charts/pelostage": "0.2.1",
-  "charts/openldap": "1.3.0",
+  "charts/openldap": "1.3.1",
   "charts/umami": "0.1.0"
 }
