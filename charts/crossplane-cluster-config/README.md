@@ -22,6 +22,6 @@ A Helm chart for Kubernetes
 | functions.patch-and-transform.package.tag | string | `"v0.11.3"` |  |
 | hostNetworkEnabled | bool | `false` |  |
 | providers.keycloak.package.name | string | `"xpkg.upbound.io/crossplane-contrib/provider-keycloak"` |  |
-| providers.keycloak.package.tag | string | `"v3.3.0"` |  |
+| providers.keycloak.package.tag | string | `"v3.3.3"` |  |
 | providers.keycloak.runtimeConfigRef.name | string | `"enable-management-policies"` |  |
 
