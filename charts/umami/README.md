@@ -96,4 +96,3 @@ A Helm chart for deploying Umami analytics to Kubernetes
 | tolerations | list | `[]` |  |
 | volumeMounts | list | `[]` |  |
 | volumes | list | `[]` |  |
-

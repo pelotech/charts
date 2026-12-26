@@ -39,4 +39,3 @@ Define a Keycloak Realm via Crossplane
 | userFederation.ldap.name | string | `"ldap-user-federation"` |  |
 | userFederation.ldap.suffix | string | `"$$ldap.suffix"` |  |
 | users | list | `[]` |  |
-

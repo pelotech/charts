@@ -24,4 +24,3 @@ A Helm chart for Kubernetes
 | providers.keycloak.package.name | string | `"xpkg.upbound.io/crossplane-contrib/provider-keycloak"` |  |
 | providers.keycloak.package.tag | string | `"v3.3.0"` |  |
 | providers.keycloak.runtimeConfigRef.name | string | `"enable-management-policies"` |  |
-
