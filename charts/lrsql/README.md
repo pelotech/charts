@@ -100,4 +100,3 @@ SQL LRS/lrsql helm chart
 | tolerations | list | `[]` |  |
 | volumeMounts | list | `[]` |  |
 | volumes | list | `[]` |  |
-

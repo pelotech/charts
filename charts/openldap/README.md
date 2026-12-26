@@ -47,4 +47,3 @@ This chart was forked from the now-deprecated Helm Charts repository.
 | tls.enabled | bool | `false` |  |
 | tls.secret | string | `""` |  |
 | tolerations | list | `[]` |  |
-
